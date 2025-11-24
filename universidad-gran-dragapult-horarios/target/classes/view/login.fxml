@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController">
+    <children>
+        <Label text="Universidad Gran Dragapult" style="-fx-font-weight: bold;">
+            <font>
+                <Font size="24.0" />
+            </font>
+        </Label>
+        <Label text="Señor de los Contadores" />
+        <Label text="Quindío, Colombia" />
+        <VBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Usuario:" />
+                <TextField fx:id="usernameField" />
+                <Label text="Contraseña:" />
+                <PasswordField fx:id="passwordField" onAction="#handleLogin" />
+            </children>
+        </VBox>
+        <Button mnemonicParsing="false" onAction="#handleLogin" text="Iniciar Sesión" />
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

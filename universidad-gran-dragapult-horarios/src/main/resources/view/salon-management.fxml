@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>  <!-- IMPORTAR STRING -->
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.SalonController"
+      spacing="20"
+      style="-fx-background-color: #f8f9fa;"
+      prefWidth="800" prefHeight="600">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gestión de Salones - Universidad Gran Dragapult"
+           style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+        <font>
+            <Font size="20.0" />
+        </font>
+    </Label>
+
+    <HBox spacing="20">
+        <VBox spacing="10" prefWidth="300">
+            <Label text="Datos del Salón:" style="-fx-font-weight: bold;"/>
+
+            <Label text="Nombre:"/>
+            <TextField fx:id="nombreField" promptText="Ej: SALÓN A1"/>
+
+            <Label text="Capacidad:"/>
+            <TextField fx:id="capacidadField" promptText="Ej: 30"/>
+
+            <Label text="Tipo:"/>
+            <ComboBox fx:id="tipoComboBox" prefWidth="200">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Teoría"/>
+                        <String fx:value="Laboratorio"/>
+                        <String fx:value="Computación"/>
+                        <String fx:value="Práctica"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <HBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                <Button text="Agregar" onAction="#handleAgregarSalon"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                <Button text="Actualizar" onAction="#handleActualizarSalon"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                <Button text="Eliminar" onAction="#handleEliminarSalon"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                <Button text="Limpiar" onAction="#handleLimpiar"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Label text="Salones Registrados:" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="salonTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                    <TableColumn fx:id="colCapacidad" text="Capacidad" prefWidth="80"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <Label text="Total de salones: 10 disponibles" style="-fx-text-fill: #7f8c8d;"/>
+        </VBox>
+    </HBox>
+</VBox>

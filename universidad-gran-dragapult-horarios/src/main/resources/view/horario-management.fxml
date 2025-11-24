@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.collections.FXCollections?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.HorarioController"
+      spacing="20"
+      style="-fx-background-color: #f8f9fa;"
+      prefWidth="1000" prefHeight="700">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gestión de Horarios - Universidad Gran Dragapult"
+           style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+        <font>
+            <Font size="20.0" />
+        </font>
+    </Label>
+
+    <HBox spacing="20">
+        <VBox spacing="10" prefWidth="350">
+            <Label text="Asignación de Horario:" style="-fx-font-weight: bold;"/>
+
+            <Label text="Día:"/>
+            <ComboBox fx:id="diaComboBox" prefWidth="200"/>
+
+            <Label text="Hora Inicio:"/>
+            <ComboBox fx:id="horaInicioComboBox" prefWidth="200"/>
+
+            <Label text="Hora Fin:"/>
+            <ComboBox fx:id="horaFinComboBox" prefWidth="200"/>
+
+            <Label text="Salón:"/>
+            <ComboBox fx:id="salonComboBox" prefWidth="200"/>
+
+            <Label text="Grupo:"/>
+            <ComboBox fx:id="grupoComboBox" prefWidth="200"/>
+
+            <Label text="Materia:"/>
+            <ComboBox fx:id="materiaComboBox" prefWidth="200"/>
+
+            <HBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                <Button text="Agregar" onAction="#handleAgregarHorario"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                <Button text="Actualizar" onAction="#handleActualizarHorario"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                <Button text="Eliminar" onAction="#handleEliminarHorario"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                <Button text="Limpiar" onAction="#handleLimpiar"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+            </HBox>
+
+            <Label text="Horario: 7:00 am - 7:00 pm" style="-fx-text-fill: #7f8c8d; -fx-padding: 10 0 0 0;"/>
+            <Label text="Días: Lunes a Viernes" style="-fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Label text="Horarios Asignados:" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="horarioTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDia" text="Día" prefWidth="80"/>
+                    <TableColumn fx:id="colHoraInicio" text="Hora Inicio" prefWidth="80"/>
+                    <TableColumn fx:id="colHoraFin" text="Hora Fin" prefWidth="80"/>
+                    <TableColumn fx:id="colSalon" text="Salón" prefWidth="100"/>
+                    <TableColumn fx:id="colGrupo" text="Grupo" prefWidth="150"/>
+                    <TableColumn fx:id="colMateria" text="Materia" prefWidth="200"/>
+                </columns>
+            </TableView>
+            <Label text="* El sistema alertará si hay conflictos de horario"
+                   style="-fx-text-fill: #e74c3c; -fx-font-style: italic;"/>
+        </VBox>
+    </HBox>
+</VBox>
